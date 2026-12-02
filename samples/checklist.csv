@@ -1,0 +1,9 @@
+id,requirement
+MFA-1,Multi-factor authentication is required for administrator access and for workforce access to systems that hold customer data.
+ENC-1,Customer data is encrypted at rest and encrypted in transit.
+IR-1,Customers receive notice of a security incident within a stated time.
+BKP-1,Customer data is backed up and restore testing is performed on those backups.
+SUB-1,A list of subprocessors is kept and customers are notified before a change to that list of subprocessors.
+ACC-1,Access to customer data is reviewed and access that is no longer needed is removed.
+VUL-1,Vulnerabilities are scanned and remediated on a stated timeline.
+DEL-1,Customer data is deleted at the end of the contract.
