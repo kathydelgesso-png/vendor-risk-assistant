@@ -104,7 +104,59 @@ A person still decides what to send the vendor and whether to accept the risk. T
 
 ## Demo (real run)
 
-TODO
+On December 2, 2026 the real CLI was run with the default model `claude-sonnet-5-5`, against commit `ecd428b`. The commands were:
+
+```bash
+python -m vendor_risk assess \
+  --vendor-docs samples/vendors/exampleco-north/ \
+  --checklist samples/checklist.csv \
+  --out out/
+```
+
+```bash
+python -m vendor_risk assess \
+  --vendor-docs samples/vendors/exampleco-south/ \
+  --checklist samples/checklist.csv \
+  --out out/
+```
+
+ExampleCo North printed:
+
+```text
+Vendor: exampleco-north
+Overall: low risk
+Met: 8
+Partial: 0
+Missing: 0
+Need review: 0
+```
+
+ExampleCo South printed:
+
+```text
+Vendor: exampleco-south
+Overall: high risk
+Met: 5
+Partial: 2
+Missing: 1
+Need review: 3
+```
+
+The output files are [exampleco-north-assessment.csv](samples/demo-output-2026-12-02/exampleco-north-assessment.csv), [exampleco-north-summary.md](samples/demo-output-2026-12-02/exampleco-north-summary.md), [exampleco-south-assessment.csv](samples/demo-output-2026-12-02/exampleco-south-assessment.csv), and [exampleco-south-summary.md](samples/demo-output-2026-12-02/exampleco-south-summary.md).
+
+ExampleCo South has three gaps in [its summary](samples/demo-output-2026-12-02/exampleco-south-summary.md).
+
+`IR-1` is partial. The rationale says the excerpt does not state any time frame for the notice. The citation is `incident-notice.md: Customer notice`.
+
+`BKP-1` is partial. The rationale says the excerpt does not mention any restore testing of those backups. The citation is `backups.md: Backups`.
+
+`SUB-1` is missing. The rationale says the vendor documents do not cover this requirement. There is no citation.
+
+The three follow-up questions in that summary are:
+
+> 1. Which part of this requirement is not in the documents you sent? Customers receive notice of a security incident within a stated time.
+> 2. Which part of this requirement is not in the documents you sent? Customer data is backed up and restore testing is performed on those backups.
+> 3. How do you meet this requirement, and which document describes it? A list of subprocessors is kept and customers are notified before a change to that list of subprocessors.
 
 ## Tests
 
