@@ -1,0 +1,9 @@
+id,requirement
+MFA,Multi-factor authentication is required for administrator access and for workforce access.
+ENC,Customer data is encrypted at rest and in transit.
+IR,Customers receive notice of a security incident within a stated number of hours.
+BKP,Backups are kept on a schedule and restore testing is performed.
+SUB,A subprocessor list is maintained and subprocessor changes are communicated in advance.
+ACC,Access reviews check which accounts can reach customer data.
+VUL,Vulnerabilities are identified and remediated within a stated number of days.
+DEL,Customer data is deleted when the contract ends.
